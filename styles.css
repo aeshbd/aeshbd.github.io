@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+  --background: #f7f6f2;
+  --ink: #222222;
+  --accent: #344b63;
+  --muted: #5d656d;
+  --rule: #e2e0da;
+  --serif: Georgia, Cambria, "Times New Roman", serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .12em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.page { width: min(1040px, calc(100% - 96px)); margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 1rem;
+  transform: translateY(-150%);
+  padding: .65rem 1rem;
+  color: var(--background);
+  background: var(--accent);
+}
+.skip-link:focus { transform: translateY(.6rem); }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-height: 76px;
+  border-bottom: 1px solid var(--rule);
+}
+.home-link {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  text-decoration: none;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.85rem, 3vw, 2.2rem); }
+.site-header nav a { padding-block: .55rem; font-size: .9rem; text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+
+.introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 7vw, 5rem);
+  padding-block: 82px 76px;
+}
+.eyebrow { margin-bottom: 1.05rem; color: var(--accent); font-size: .91rem; letter-spacing: .035em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(2.45rem, 5vw, 4.4rem); line-height: 1.02; letter-spacing: -.055em; }
+.introduction-text p { max-width: 43ch; color: var(--muted); font-size: 1.06rem; line-height: 1.75; }
+.profile-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem;
+  margin-top: 1.15rem;
+  font-size: .93rem;
+  font-weight: 650;
+}
+.profile-link .handle { font-weight: 400; }
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(11rem, .7fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1.8rem clamp(1.7rem, 5vw, 4.1rem);
+  padding-block: 38px 41px;
+  border-top: 1px solid var(--rule);
+}
+h2 { color: var(--accent); font-size: clamp(1.54rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -.035em; }
+h3 { margin-bottom: .42rem; font-size: clamp(1.26rem, 2vw, 1.58rem); line-height: 1.26; letter-spacing: -.02em; }
+.section-content { min-width: 0; }
+.section-content p { color: var(--muted); line-height: 1.7; }
+.section-content article + article { margin-top: 1.45rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.section-content .details { margin-bottom: .48rem; color: var(--accent); font-size: .84rem; }
+.project-list article p:last-child { max-width: 64ch; }
+.education-list h3 { margin-bottom: .4rem; }
+.interests { display: flex; flex-wrap: wrap; gap: .65rem 1.55rem; padding: .17rem 0 0; list-style: none; color: var(--accent); }
+.interests li { line-height: 1.6; }
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 80px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .88rem;
+}
+.site-footer a { padding-block: .5rem; }
+
+@media (max-width: 760px) {
+  .page { width: calc(100% - 40px); }
+  .site-header { min-height: 66px; }
+  .introduction, .section { grid-template-columns: minmax(0, 1fr); }
+  .introduction { align-items: start; gap: 1.2rem; padding-block: 46px 43px; }
+  .eyebrow { margin-bottom: .72rem; }
+  .introduction-text p { max-width: 51ch; }
+  .section { gap: 1rem; padding-block: 27px 30px; }
+  .section-content article + article { margin-top: 1.16rem; padding-top: 1.16rem; }
+}
+
+@media (max-width: 355px) {
+  .page { width: calc(100% - 32px); }
+  .site-header { align-items: flex-start; flex-direction: column; gap: .35rem; padding-block: .9rem .55rem; }
+}
